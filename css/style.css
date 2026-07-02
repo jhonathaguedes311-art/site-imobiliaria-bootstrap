@@ -1,0 +1,194 @@
+/* =========================================================
+   HABITAT — Imóveis Selecionados
+   Atividade 1: estilos personalizados sobre o Bootstrap 5.
+   A responsividade (grid de cards) fica por conta do Bootstrap;
+   este arquivo cuida apenas da identidade visual.
+   ========================================================= */
+
+:root {
+  --ink: #16243d;        /* azul-tinta principal  */
+  --ink-soft: #2b3d5e;   /* azul secundário       */
+  --brass: #c29545;      /* dourado de destaque   */
+  --brass-dark: #a87d34;
+  --bg: #f6f4ef;         /* fundo da página       */
+  --surface: #ffffff;    /* fundo dos cards       */
+  --muted: #6b7280;      /* texto secundário      */
+  --line: #e7e2d8;       /* linhas/divisores      */
+}
+
+/* ---------- Base ---------- */
+body {
+  font-family: "Inter", system-ui, Arial, sans-serif;
+  color: var(--ink);
+  background-color: var(--bg);
+}
+
+h1, h2, h3, .navbar-brand, .preco {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.secao-titulo {
+  font-weight: 700;
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+}
+
+.eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brass-dark);
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background-color: var(--ink) !important;
+}
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: #fff !important;
+}
+.navbar-brand span { color: var(--brass); }
+.navbar .nav-link {
+  color: #d8def0 !important;
+  font-weight: 500;
+  padding-inline: 0.9rem !important;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--brass) !important;
+}
+
+/* ---------- Hero / Banner ---------- */
+.hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, rgba(11,18,33,.85) 0%, rgba(11,18,33,.35) 100%),
+              url("../img/banner.svg") center/cover no-repeat;
+  color: #fff;
+}
+.hero h1 {
+  font-weight: 700;
+  font-size: clamp(2.2rem, 1.4rem + 3.4vw, 4rem);
+  line-height: 1.05;
+}
+.hero p {
+  max-width: 42ch;
+  color: #e7ecf6;
+  font-size: 1.1rem;
+}
+.btn-brass {
+  background-color: var(--brass);
+  border: none;
+  color: #14203a;
+  font-weight: 600;
+  padding: 0.7rem 1.6rem;
+}
+.btn-brass:hover { background-color: var(--brass-dark); color: #fff; }
+
+.hero-stats { gap: 2.5rem; }
+.hero-stats .num {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--brass);
+}
+.hero-stats .lbl { font-size: .85rem; color: #cdd5e6; }
+
+/* ---------- Cards de imóveis ---------- */
+.card-imovel {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  transition: transform .25s ease, box-shadow .25s ease;
+  height: 100%;
+}
+.card-imovel:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(22, 36, 61, .14);
+}
+.card-imovel .ratio img { object-fit: cover; }
+.card-imovel .badge-bairro {
+  background: rgba(22,36,61,.85);
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+.card-imovel .card-title { font-weight: 700; }
+.card-imovel .resumo { color: var(--muted); font-size: .95rem; }
+.preco {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+.preco small { color: var(--muted); font-weight: 500; font-size: .8rem; }
+
+/* ---------- Depoimentos ---------- */
+.depoimentos { background: #fff; }
+.card-depo {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  height: 100%;
+}
+.card-depo .aspas {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 3rem;
+  line-height: 0;
+  color: var(--brass);
+}
+.card-depo img { width: 52px; height: 52px; border-radius: 50%; }
+.card-depo .nome { font-weight: 600; }
+.card-depo .papel { color: var(--muted); font-size: .85rem; }
+
+/* ---------- Página do imóvel selecionado ---------- */
+.detalhe-img {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  width: 100%;
+}
+.ficha {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.ficha .item { border-bottom: 1px dashed var(--line); }
+.ficha .item:last-child { border-bottom: none; }
+.ficha .item .k { color: var(--muted); }
+.ficha .item .v { font-weight: 600; }
+.preco-grande {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ---------- Rodapé ---------- */
+footer.rodape {
+  background: var(--ink);
+  color: #c9d2e6;
+}
+footer.rodape a { color: #c9d2e6; text-decoration: none; }
+footer.rodape a:hover { color: var(--brass); }
+footer.rodape .marca {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  color: #fff;
+  font-size: 1.3rem;
+}
+footer.rodape .marca span { color: var(--brass); }
+
+/* Acessibilidade: foco visível e respeito a redução de movimento */
+a:focus-visible, button:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-imovel { transition: none; }
+}
